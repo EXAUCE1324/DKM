@@ -1,0 +1,268 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(270deg, hsl(216, 77%, 59%), #a5b60d, #df637d,#503c46, #41eca5);
+  background: linear-gradient(270deg, hsl(216, 77%, 59%), #cdd83a, #e7aeb8,#503c46, #41eca5, );
+  background-size: 800% 800%;
+  animation: gradient 15s ease infinite;
+}
+
+/* Animation du fond dégradé qui change de couleur */
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
+.intro {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: pink;
+  color: white;
+}
+
+#enter-btn {
+  background: white;
+  color: pink;
+  border: none;
+  padding: 10px 20px;
+  font-size: 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#enter-btn:hover {
+  background: #ffb6c1;
+  color: white;
+}
+
+.hidden {
+  display: none;
+}
+
+.main {
+  padding: 20px;
+  animation: fadeIn 1.5s ease-in;
+}
+
+.carousel img {
+  width: 250px;
+  height: 250px;
+  border-radius: 20px;
+  margin: 10px;
+  object-fit: cover;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+.carousel-container {
+  width: 80%;
+  margin: 20px auto;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+.carousel {
+  display: flex;
+  width: max-content;
+  animation: slide 20s infinite linear;
+}
+
+.carousel img {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  margin-right: 10px;
+  border-radius: 20px;
+}
+
+/* Animation du défilement */
+@keyframes slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* --- 🌸 Animation des coeurs qui tombent --- */
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 20px;
+  color: #d44d66;
+  animation: fall 5s linear infinite;
+  z-index: 0;
+  opacity: 0.8;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+/* --- ✨ Animation du texte romantique --- */
+h2 {
+  font-size: 2em;
+  animation: textGlow 3s ease-in-out infinite;
+}
+
+@keyframes textGlow {
+  0%, 100% {
+    text-shadow: 0 0 10px pink, 0 0 20px hotpink;
+    color: #ff4d6d;
+  }
+  50% {
+    text-shadow: 0 0 20px #ff99cc, 0 0 40px #ff4d6d;
+    color: #ff99cc;
+  }
+}
+/* --- 💌 Message secret --- */
+.secret-message {
+  position:fixed;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 182, 193, 0.95);
+  color: white;
+  padding: 20px 30px;
+  border-radius: 20px;
+  box-shadow: 0 0 15px pink;
+  animation: appear 5s ease-in-out;
+  z-index: 10;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 50px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+/* --- Écran de chargement --- */
+#loader {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: #ffeff7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 9999;
+  animation: fadeOut 2s ease 4s forwards;
+}
+
+.loader-content h2 {
+  color: #ff4d6d;
+  margin-bottom: 20px;
+  animation: pulse 2s infinite;
+}
+
+.spinner {
+  border: 5px solid #ffe6f0;
+  border-top: 5px solid #ff4d6d;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 2s linear infinite;
+}
+
+/* Animation rotation */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Effet pulsation du texte */
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.1); }
+}
+
+/* Disparition progressive de l’écran */
+@keyframes fadeOut {
+  to { opacity: 0; visibility: hidden; }
+}
+/* --- RESPONSIVE DESIGN --- */
+
+/* Petits téléphones */
+@media screen and (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  .container {
+    width: 100%;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  p {
+    font-size: 1rem;
+  }
+
+  button, input {
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+
+  audio {
+    width: 100px;
+    bottom: 5px;
+    right: 5px;
+  }
+}
+
+/* Tablettes */
+@media screen and (min-width: 481px) and (max-width: 768px) {
+  .container {
+    max-width: 500px;
+    padding: 25px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  p {
+    font-size: 1.1rem;
+  }
+}
+
+/* Grands écrans */
+@media screen and (min-width: 769px) {
+  .container {
+    max-width: 600px;
+  }
+}
